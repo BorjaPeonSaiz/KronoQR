@@ -8,7 +8,7 @@
 # corra como `postgres` desde el principio, sin pasar por root (ver el `USER`
 # del final).
 
-FROM postgres:17-alpine@sha256:266d3c257594e195b309ae9d1805e54c788f1d7b375f56bf6c367aac6c917e7b
+FROM postgres:19-alpine@sha256:cac45fb483caee3668946088a1c0532db89d5285c28dbfeac889b4068296e06f
 
 # Regla dura 3: la base de datos nace en UTC. Si nace en Europe/Madrid, todo lo
 # que venga despues arrastra el error y no se nota hasta el cambio de hora.
