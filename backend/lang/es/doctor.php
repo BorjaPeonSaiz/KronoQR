@@ -1121,18 +1121,18 @@ return [
             'offsite' => [
                 'warning_same_disk' => "Monta BACKUP_PATH en otro disco o en un recurso de red (NFS, SMB), o copia\n"
                     ."BACKUP_PATH entero, wal/ incluido, a otra maquina con regularidad. Es un aviso: si ya sacas las\n"
-                    .'copias por tu cuenta, no hay nada roto. Ver docs/cliente/operacion.md, «Las copias tienen que salir del servidor».',
+                    .'copias por tu cuenta, no hay nada roto. Ver docs/cliente/instalacion.md §6, «BACKUP_PATH».',
                 'warning_wal_same_disk' => "Lleva tambien wal/ fuera del servidor, igual que las copias diarias: sin\n"
                     ."el WAL solo se recupera hasta la ultima copia, no hasta hace 15 minutos. Ver\n"
-                    .'docs/cliente/operacion.md, «Las copias tienen que salir del servidor».',
+                    .'docs/cliente/instalacion.md §6, «BACKUP_PATH».',
                 'warning_other_filesystem' => 'Ejecuta, en el servidor, la comprobacion que si ve los discos fisicos:
 '
                     .'  sudo ./doctor.sh
 '
-                    .'Para que cuente como fuera tiene que ser otro disco fisico o un recurso de red. Ver docs/cliente/operacion.md, «Las copias tienen que salir del servidor».',
+                    .'Para que cuente como fuera tiene que ser otro disco fisico o un recurso de red. Ver docs/cliente/instalacion.md §6, «BACKUP_PATH».',
                 'warning_unknown' => "Espera a la primera copia nocturna, o comprueba ahora desde el servidor:\n"
                     ."  sudo ./doctor.sh\n"
-                    .'Ver docs/cliente/operacion.md, «Las copias tienen que salir del servidor».',
+                    .'Ver docs/cliente/instalacion.md §6, «BACKUP_PATH».',
             ],
         ],
 

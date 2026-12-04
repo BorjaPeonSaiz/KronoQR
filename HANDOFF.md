@@ -37,6 +37,14 @@ cobertura y mutación completa). Paquete comprobado: `SHA256SUMS`, firma cosign 
   `@redocly/openapi-core` y ESLint, y `serialize-javascript`, por `@rollup/plugin-terser` en el service worker del quiosco.
   Comprobar si la segunda la cierra #149.
 
+**Dependencias del 04-12-2026:**
+
+- **#269 integrada:** Symfony 8.2 (la 8.1 no tiene parche para los avisos de `http-kernel` y `routing`) y `laravel/framework`
+  13.45; Guzzle se mantiene en la 7. BusyBox 1.37.0-r32 en la imagen de postgres (CVE-2026-140044). `America/Havana` en
+  `SITE_WALL_CLOCK_KNOWN_SKEW` mientras la base tz del runner vaya por delante de la de PostgreSQL (como Winnipeg).
+- **#264** (digest de Redis, con el digest copiado a `compose.prod.yaml`), **#266** y **#270**: integrar con la CI en verde.
+- **#265** (postgres 19) no se integra: contradice ADR-003. `dependabot.yml` ignora ya las mayores de `postgres`.
+
 **KronoQR 2.3.0 publicada el 04-11-2026** (PR #233 → `main` `bf36c298`). Plan de correcciones de la 2.3.0 integrado entero
 (bloques 0-23, 25, 32-35); lo recortado el 28-10-2026 tiene destino 2.4.0 (ver «Pendiente → 2.4.0»). Doc 07 cerrado para la
 2.3.0 con SAMM 1,87. Clave de soporte `156a123c31a9a153` de serie en `config/product.php`.
@@ -52,9 +60,13 @@ cobertura y mutación completa). Paquete comprobado: `SHA256SUMS`, firma cosign 
 - **Doc 07:** Gestión de defectos baja de 2 a 1 si la verificación deja un hallazgo sin destino o se publicó con un 🔴/🟠
   abierto. Decidirlo en el cierre.
 
-**Demo `kronoqr.kodigolab.es`:** sigue en la 2.2.1 (el README §3.1 aún dice 2.2.0). La actualiza el propietario. Los datos de
+**Demo `kronoqr.kodigolab.es`:** **deshabilitada** (lo indicó el propietario el 04-12-2026); estaba en la 2.2.1. El README §7.1 lo dice y remite al entorno de desarrollo. La gestiona el propietario. Los datos de
 acceso (usuario, contraseña, teléfono del 2FA) y el enlace al vídeo del TFM van en el formulario de entrega del máster, **nunca
-en el repositorio**. Al cambiar la versión desplegada, actualizar README §3.1 y §6.
+en el repositorio**. Al cambiar la versión desplegada, actualizar README §7.1 (demo y usuarios de prueba).
+
+**README reestructurado para reclutadores (04-12-2026, PR #268):** resumen «En 30 segundos» y puntos destacados arriba;
+secciones reordenadas (la demo y los usuarios de prueba, antes §3.1 y §6, son ahora §7). Ya no sigue el orden del PDF del TFM:
+la nota del inicio remite al índice.
 
 **Puesta a punto local (05-11-2026, PR #234):** las tres SPA por `https://localhost/{admin,portal,kiosk}/`; `doctor` sin fallos
 (7 avisos de desarrollo); `make restore-drill` en verde; `.env` local con `BACKUP_DB_USERNAME=fichaje_backup` (rol creado con
@@ -78,11 +90,9 @@ en el repositorio**. Al cambiar la versión desplegada, actualizar README §3.1 
 
 ## Siguiente acción
 
-1. Hecho el 24-11-2026: limpieza de documentación (#254) y fuente única en las guías de cliente (#256). Pendiente de ese
-   trabajo: apuntar `doctor.php` y `messages-doctor.sh` a `instalacion.md` §6 (ver «Pendiente»).
-2. Cuando el propietario actualice la demo a la 2.3.1: README §3.1 y §6.
-3. **Abrir ciclo** en `VERSION` e `infra/versions.txt` (`2.3.2 *` o `2.4.0 *`) **antes** de añadir cualquier migración.
-4. Seguir la verificación final de la 2.3.0 desde el paso 5 (tanda 3) y llevar al propietario el reparto de los hallazgos sin
+1. Si el propietario reactiva la demo: README §7.1, la fila «Probarlo» de la tabla «En 30 segundos», el punto «Producto instalable» y §8.
+2. **Abrir ciclo** en `VERSION` e `infra/versions.txt` (`2.3.2 *` o `2.4.0 *`) **antes** de añadir cualquier migración.
+3. Seguir la verificación final de la 2.3.0 desde el paso 5 (tanda 3) y llevar al propietario el reparto de los hallazgos sin
    destino. Otra versión, solo con orden expresa.
 
 ## Pendiente
@@ -133,8 +143,6 @@ lo obliga) y la incidencia del fichaje anterior al alta.
   (algunas las citan pruebas o scripts: cambiarlas a la vez).
 - FK `SET NULL`/`CASCADE` sin índice a propósito (`*_by_user_id`, `employees.department_id`…): revisar si alguna empieza a
   borrarse en lote.
-- `lang/*/doctor.php` y `infra/scripts/lib/messages-doctor.sh` remiten a `operacion.md` «Las copias tienen que salir del servidor»,
-  que desde el 24-11-2026 es un resumen: apuntarlos a `instalacion.md` §6 («`BACKUP_PATH`»), con `BackupOffsiteDoctorCheckTest`.
 - **Por comprobar si siguen abiertos** (restos de septiembre que el recorte del 23-11-2026 no pudo verificar; detalle en
   `git show 663221ee:HANDOFF.md`): pausa sin vuelta sin incidencia (3.5); elemento de lote con 503 `ClockOutBeforeClockIn`
   que se reintentaría siempre (3.6, quizá resuelto por ADR-061); semana de resumen semanal fallida que no se recupera sola
