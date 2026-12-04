@@ -52,9 +52,13 @@ cobertura y mutación completa). Paquete comprobado: `SHA256SUMS`, firma cosign 
 - **Doc 07:** Gestión de defectos baja de 2 a 1 si la verificación deja un hallazgo sin destino o se publicó con un 🔴/🟠
   abierto. Decidirlo en el cierre.
 
-**Demo `kronoqr.kodigolab.es`:** sigue en la 2.2.1 (el README §3.1 aún dice 2.2.0). La actualiza el propietario. Los datos de
+**Demo `kronoqr.kodigolab.es`:** sigue en la 2.2.1 (el README §7.1 aún dice 2.2.0). La actualiza el propietario. Los datos de
 acceso (usuario, contraseña, teléfono del 2FA) y el enlace al vídeo del TFM van en el formulario de entrega del máster, **nunca
-en el repositorio**. Al cambiar la versión desplegada, actualizar README §3.1 y §6.
+en el repositorio**. Al cambiar la versión desplegada, actualizar README §7.1 (demo y usuarios de prueba).
+
+**README reestructurado para reclutadores (04-12-2026, PR #268):** resumen «En 30 segundos» y puntos destacados arriba;
+secciones reordenadas (la demo y los usuarios de prueba, antes §3.1 y §6, son ahora §7). Ya no sigue el orden del PDF del TFM:
+la nota del inicio remite al índice.
 
 **Puesta a punto local (05-11-2026, PR #234):** las tres SPA por `https://localhost/{admin,portal,kiosk}/`; `doctor` sin fallos
 (7 avisos de desarrollo); `make restore-drill` en verde; `.env` local con `BACKUP_DB_USERNAME=fichaje_backup` (rol creado con
@@ -80,7 +84,7 @@ en el repositorio**. Al cambiar la versión desplegada, actualizar README §3.1 
 
 1. Hecho el 24-11-2026: limpieza de documentación (#254) y fuente única en las guías de cliente (#256). Pendiente de ese
    trabajo: apuntar `doctor.php` y `messages-doctor.sh` a `instalacion.md` §6 (ver «Pendiente»).
-2. Cuando el propietario actualice la demo a la 2.3.1: README §3.1 y §6.
+2. Cuando el propietario actualice la demo a la 2.3.1: README §7.1 (y la tabla «En 30 segundos» si cita la versión).
 3. **Abrir ciclo** en `VERSION` e `infra/versions.txt` (`2.3.2 *` o `2.4.0 *`) **antes** de añadir cualquier migración.
 4. Seguir la verificación final de la 2.3.0 desde el paso 5 (tanda 3) y llevar al propietario el reparto de los hallazgos sin
    destino. Otra versión, solo con orden expresa.
