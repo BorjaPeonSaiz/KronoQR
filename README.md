@@ -20,7 +20,7 @@ KronoQR es una aplicación web de **control de presencia y registro de jornada**
 | **Autor** | Borja Peón Saiz · <borja.peon.saiz@gmail.com> |
 | **Contexto** | Trabajo de Fin de Máster · Máster de Desarrollo con IA · BIG School · Módulo 12, Proyecto Final |
 | **Qué es** | Producto completo e instalable: API, tres aplicaciones web (quiosco PWA *offline‑first*, panel de gestión y portal del empleado), instalador, actualizador, copias de seguridad y observabilidad |
-| **Probarlo sin instalar nada** | <https://kronoqr.kodigolab.es> · panel [`/admin/`](https://kronoqr.kodigolab.es/admin/) · quiosco [`/kiosk/`](https://kronoqr.kodigolab.es/kiosk/) · portal [`/portal/`](https://kronoqr.kodigolab.es/portal/) · estado [`/api/v1/health`](https://kronoqr.kodigolab.es/api/v1/health) — accesos en [§7](#7-probarlo-demostración-y-usuarios-de-prueba) |
+| **Probarlo** | En local con Docker: `make up` y `make seed` levantan el entorno completo con datos de prueba ([§8.1](#81-entorno-de-desarrollo)). La demostración pública (<https://kronoqr.kodigolab.es>) **está deshabilitada** ([§7.1](#71-despliegue-de-demostración-deshabilitado)) |
 | **Repositorio** | <https://github.com/BorjaPeonSaiz/KronoQR> (público) |
 | **Backend** | PHP 8.4 · Laravel 13 · PostgreSQL 17 · Redis 7 · Reverb (WebSocket) · Horizon |
 | **Frontend** | Vue 3.5 · TypeScript estricto · Vite · Tailwind 4 · Pinia · Dexie (IndexedDB) · ZXing |
@@ -28,7 +28,7 @@ KronoQR es una aplicación web de **control de presencia y registro de jornada**
 | **Infraestructura** | Docker Compose · Nginx · GitHub Actions · GHCR · Prometheus, Grafana, Loki, Tempo, Alertmanager |
 | **Calidad (2.2.0)** | 5 582 pruebas etiquetadas con su requisito · 168 de 169 requisitos con prueba automática · cobertura del dominio 95,99 % · MSI 88,22 % · PHPStan nivel 9 sin baseline |
 | **Cómo se construyó** | Con Claude Code: 21 reglas duras en `CLAUDE.md`, 11 agentes especializados, 6 skills y un plan por tareas escrito antes de la primera línea ([§2](#2-cómo-se-ha-construido-desarrollo-asistido-por-ia)) |
-| **Usuario y contraseña de prueba** | Los datos de acceso a la demostración se envían en el formulario de entrega del máster, no en este repositorio público. Ver [§7](#7-probarlo-demostración-y-usuarios-de-prueba) |
+| **Usuario y contraseña de prueba** | Los del entorno de desarrollo están en [§7.2](#72-entorno-de-desarrollo-semilla). Los datos de acceso a la demostración se enviaron en el formulario de entrega del máster, no en este repositorio público. Ver [§7](#7-probarlo-demostración-y-usuarios-de-prueba) |
 | **Vídeo** | El enlace al vídeo se envía en el formulario de entrega del máster. |
 
 ### Puntos técnicos destacados
@@ -38,7 +38,7 @@ KronoQR es una aplicación web de **control de presencia y registro de jornada**
 - **Seguridad desde el diseño.** QR firmado con HMAC y sin datos personales, rechazos genéricos y de tiempo constante, 2FA para la gestión, RBAC con ámbito por departamento y una **prueba de autorización negativa por rol en cada endpoint**. Modelo de amenazas STRIDE, revisión OWASP ASVS, autoevaluación OWASP SAMM 2.0 y SBOM por versión.
 - **Contrato primero.** `openapi.yaml` es la fuente de verdad: las pruebas de contrato lo verifican y el cliente HTTP de las SPA se genera de él.
 - **Trazabilidad requisito → prueba.** Cada prueba lleva los requisitos que cubre y la CI falla si un requisito implementado no tiene prueba.
-- **Producto instalable, no un prototipo.** Instalador autónomo con comprobación previa, asistente de puesta en marcha, actualización lado a lado con vuelta atrás automática, copias cifradas con simulacro de restauración, licencia verificada en local y marca blanca. La demostración es una instalación real hecha con el mismo paquete que recibe un cliente.
+- **Producto instalable, no un prototipo.** Instalador autónomo con comprobación previa, asistente de puesta en marcha, actualización lado a lado con vuelta atrás automática, copias cifradas con simulacro de restauración, licencia verificada en local y marca blanca. La demostración pública, hoy deshabilitada, fue una instalación real hecha con el mismo paquete que recibe un cliente.
 - **Verificación honesta.** La verificación pre‑release de la 2.1.0 terminó en **NO‑GO**; la 2.2.0 es el resultado del plan de correcciones que salió de ella, ejecutado en 25 bloques ([§3](#3-calidad-pruebas-y-seguridad)).
 
 > Las secciones que pide la documentación del proyecto final (descripción general, stack, instalación y ejecución, estructura, funcionalidades y usuario de prueba) están todas en el índice. Además se añaden la calidad, la seguridad y el índice de la documentación.
@@ -298,7 +298,9 @@ Cada módulo sigue la misma disposición interna: `Domain/` (puro, sin framework
 
 ## 7. Probarlo: demostración y usuarios de prueba
 
-### 7.1 Despliegue en funcionamiento
+### 7.1 Despliegue de demostración (deshabilitado)
+
+> **La demostración pública está deshabilitada** y sus direcciones no responden. Para probar el producto, levanta el entorno de desarrollo ([§8.1](#81-entorno-de-desarrollo)) con las cuentas de [§7.2](#72-entorno-de-desarrollo-semilla). Lo que sigue describe la demostración tal como funcionaba.
 
 | Aplicación | Dirección | Acceso |
 | --- | --- | --- |
@@ -308,7 +310,7 @@ Cada módulo sigue la misma disposición interna: `Domain/` (puro, sin framework
 | Estado de la API | <https://kronoqr.kodigolab.es/api/v1/health> | Público; muestra la versión desplegada. |
 
 - **Dirección:** <https://kronoqr.kodigolab.es>.
-- **Versión desplegada:** **2.2.0**, la entregada (ver [`/api/v1/health`](https://kronoqr.kodigolab.es/api/v1/health)). Se instaló con la 2.1.0 y se actualizó con `update.sh` lado a lado.
+- **Versión:** la entregada al máster fue la **2.2.0** (la publicaba [`/api/v1/health`](https://kronoqr.kodigolab.es/api/v1/health)). Se instaló con la 2.1.0 y se actualizó con `update.sh` lado a lado.
 - Es una instalación real hecha con el mismo paquete y el mismo `install.sh` que recibe un cliente, en un servidor Linux con Docker. La instalación paso a paso está en [`docs/cliente/instalacion.md`](docs/cliente/instalacion.md).
 - Es una cuenta de demostración sobre datos ficticios. El uso diario está en la [guía del panel para RRHH](docs/cliente/guia-rrhh.md) y la [guía del portal del empleado](docs/cliente/guia-portal-empleado.md).
 
@@ -330,7 +332,7 @@ Los cuatro roles de gestión (`admin`, `rrhh`, `auditor` y `responsable_departam
 
 ## 8. Instalación y ejecución
 
-Hay tres escenarios: el **despliegue de demostración** que ya está en funcionamiento para evaluar el proyecto sin instalar nada ([§7.1](#71-despliegue-en-funcionamiento)), el **entorno de desarrollo** (este repositorio) y la **instalación en el servidor de un cliente** (el paquete de entrega de cada versión).
+Hay tres escenarios: el **despliegue de demostración**, hoy deshabilitado ([§7.1](#71-despliegue-de-demostración-deshabilitado)), el **entorno de desarrollo** (este repositorio) y la **instalación en el servidor de un cliente** (el paquete de entrega de cada versión).
 
 ### 8.1 Entorno de desarrollo
 
