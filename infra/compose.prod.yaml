@@ -1120,7 +1120,7 @@ services:
   # convierte "el cron fallo" en una alerta y no en un hallazgo de fin de mes.
   node-exporter:
     profiles: [observability]
-    image: prom/node-exporter:v1.12.1
+    image: prom/node-exporter:v1.13.1
     # El uid que escribe las copias (el mismo del contenedor de aplicacion).
     # El arbol de copias es 0750 y contiene datos personales cifrados: se le da
     # el uid justo en lugar de relajar los permisos del directorio.

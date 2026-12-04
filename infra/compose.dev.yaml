@@ -784,7 +784,7 @@ services:
   # lee nadie, que es exactamente como se descubre a fin de mes que no habia
   # copias.
   node-exporter:
-    image: prom/node-exporter:v1.12.1
+    image: prom/node-exporter:v1.13.1
     container_name: kronoqr-node-exporter
     # Con el mismo uid que escribe las copias, y no como el `nobody` de la
     # imagen. El arbol de copias es 0750 —dentro hay datos personales
