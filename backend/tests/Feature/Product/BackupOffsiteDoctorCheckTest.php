@@ -98,7 +98,7 @@ it('avisa, sin fallar, cuando las copias estan en el mismo disco que los datos',
         ->and($finding->variant)->toBe('same_disk')
         ->and(copiasFueraDelServidorTexto($finding))->toContain('mismo disco que los datos')
         ->and(copiasFueraDelServidorArreglo($finding))->toContain('otro disco o en un recurso de red')
-        ->and(copiasFueraDelServidorArreglo($finding))->toContain('Las copias tienen que salir del servidor');
+        ->and(copiasFueraDelServidorArreglo($finding))->toContain('docs/cliente/instalacion.md §6, «BACKUP_PATH»');
 })->group('RF-PD-13', 'RF-PD-15', 'RL-12', 'RL-14');
 
 it('avisa del WAL aunque las copias diarias si salgan', function (): void {
@@ -149,7 +149,7 @@ it('tiene texto en espanol y en ingles para cada resultado', function (): void {
 
         expect($finding->variant)->toBe($variant)
             ->and(copiasFueraDelServidorTexto($finding, 'en'))->not->toBe(copiasFueraDelServidorTexto($finding, 'es'))
-            ->and(copiasFueraDelServidorArreglo($finding, 'en'))->toContain('operation.md');
+            ->and(copiasFueraDelServidorArreglo($finding, 'en'))->toContain('installation.md §6');
     }
 
     $ok = copiasFueraDelServidorSonda([BackupOffsiteProbe::RUN_FILE => copiasFueraDelServidorFichero('2', '2')]);
