@@ -133,6 +133,11 @@ updates:
     # suministro, T1195.002). Siete dias dejan que la comunidad lo vea antes.
     cooldown:
       default-days: 7
+    # ADR-003 fija PostgreSQL 17: una mayor cambia el formato de los datos y exige
+    # pg_upgrade en cada instalacion, asi que se decide con otro ADR, no llega sola (#265).
+    ignore:
+      - dependency-name: "postgres"
+        update-types: ["version-update:semver-major"]
     labels: ["dependencies", "docker"]
     groups:
       docker-menores-y-parches:
