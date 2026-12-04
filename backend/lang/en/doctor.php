@@ -1057,18 +1057,18 @@ return [
             'offsite' => [
                 'warning_same_disk' => "Mount BACKUP_PATH on another disk or on a network share (NFS, SMB), or copy the\n"
                     ."whole of BACKUP_PATH, wal/ included, to another machine regularly. This is a warning: if you\n"
-                    .'already take the backups out yourself, nothing is broken. See docs/cliente/en/operation.md, "The backups must leave the server".',
+                    .'already take the backups out yourself, nothing is broken. See docs/cliente/en/installation.md §6, "BACKUP_PATH".',
                 'warning_wal_same_disk' => "Take wal/ off the server too, as you do with the daily backups: without\n"
                     ."the WAL you can only recover up to the last backup, not to 15 minutes ago. See\n"
-                    .'docs/cliente/en/operation.md, "The backups must leave the server".',
+                    .'docs/cliente/en/installation.md §6, "BACKUP_PATH".',
                 'warning_other_filesystem' => 'On the server, run the check that does see the physical disks:
 '
                     .'  sudo ./doctor.sh
 '
-                    .'To count as off the server it must be a different physical disk or a network share. See docs/cliente/en/operation.md, "The backups must leave the server".',
+                    .'To count as off the server it must be a different physical disk or a network share. See docs/cliente/en/installation.md §6, "BACKUP_PATH".',
                 'warning_unknown' => "Wait for the first nightly backup, or check now from the server:\n"
                     ."  sudo ./doctor.sh\n"
-                    .'See docs/cliente/en/operation.md, "The backups must leave the server".',
+                    .'See docs/cliente/en/installation.md §6, "BACKUP_PATH".',
             ],
         ],
 
