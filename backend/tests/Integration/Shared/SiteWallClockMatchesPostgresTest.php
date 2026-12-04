@@ -49,8 +49,13 @@ const SITE_WALL_CLOCK_PG_PATTERN = "'YYYY-MM-DD HH24:MI'";
  *   la de la imagen de PostgreSQL, y ya aplica la regla nueva de Manitoba a
  *   finales de 2026 (UTC-5 el 31-12 frente a UTC-6). Aparecio el 27-10-2026
  *   sin cambios en el codigo. Se cierra cuando las dos bases coincidan.
+ * - `America/Havana`: el mismo caso que Winnipeg. La base tz del sistema del
+ *   runner ya aplica la regla nueva de Cuba, que se queda en UTC-4 desde el
+ *   01-11-2026 (PHP da las 01:30 a las 05:30Z; la imagen de PostgreSQL, las
+ *   00:30). Aparecio el 04-12-2026 sin cambios en el codigo. Se cierra cuando
+ *   las dos bases coincidan.
  */
-const SITE_WALL_CLOCK_KNOWN_SKEW = ['America/Inuvik', 'America/Winnipeg'];
+const SITE_WALL_CLOCK_KNOWN_SKEW = ['America/Inuvik', 'America/Winnipeg', 'America/Havana'];
 
 /** @return list<string> */
 function instantesDelRelojDelCentro(): array
