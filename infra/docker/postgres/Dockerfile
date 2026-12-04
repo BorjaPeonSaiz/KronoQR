@@ -46,6 +46,10 @@ ENV TZ=UTC \
 # 2.13.9-r3 y 1.1.43-r4). Las trae postgresql17 como dependencias (GSSAPI y
 # XML); el servidor no usa GSSAPI, pero el arreglo existe y se aplica.
 #
+# `busybox`, `busybox-binsh` y `ssl_client` entran el 04-12-2026 por lo mismo:
+# la base trae BusyBox 1.37.0-r31 con CVE-2026-140044 (HIGH, del demonio HTTP de
+# BusyBox, que esta imagen no arranca), parcheada en el indice en 1.37.0-r32.
+#
 # La imagen base esta fijada por DIGEST y no solo por tag (mismo motivo):
 # `postgres:17-alpine` es un tag movil que Docker y Alpine reconstruyen sin
 # avisar, y dos `docker build` el mismo dia en maquinas distintas podrian
@@ -75,7 +79,7 @@ ENV TZ=UTC \
 # esas dos librerias se vuelven a resolver contra el indice cada dia.
 ARG APK_INDEX_STAMP=local
 RUN echo "apk index stamp: ${APK_INDEX_STAMP}" \
-  && apk upgrade --no-cache libssl3 libcrypto3 libuuid krb5-libs libxml2 libxslt \
+  && apk upgrade --no-cache libssl3 libcrypto3 libuuid krb5-libs libxml2 libxslt busybox busybox-binsh ssl_client \
   && apk add --no-cache bash openssl \
   && rm /usr/local/bin/gosu
 
