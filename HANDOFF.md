@@ -51,7 +51,7 @@ cobertura y mutación completa). Paquete comprobado: `SHA256SUMS`, firma cosign 
   completa antes de integrarse.
 
 **Dependencias del 08-12-2026:** #281 (parches de spatie), #282 (`action-gh-release` 3.0.5) y #283 (`vue-virtual`,
-`eslint-plugin-vue`) con la CI en verde, para integrar. Alertas abiertas: 7, todas de desarrollo (`minimatch` ×3, `glob` ×2,
+`eslint-plugin-vue`) integradas. Alertas abiertas: 7, todas de desarrollo (`minimatch` ×3, `glob` ×2,
 `terser`, `serialize-javascript`); ninguna bloquea (`npm audit --omit=dev`). Revisar de qué dependencias directas cuelgan.
 
 **KronoQR 2.3.0 publicada el 04-11-2026** (PR #233 → `main` `bf36c298`). Plan de correcciones de la 2.3.0 integrado entero
