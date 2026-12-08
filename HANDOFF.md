@@ -33,9 +33,8 @@ cobertura y mutación completa). Paquete comprobado: `SHA256SUMS`, firma cosign 
     Revisar si una versión posterior de `vue-router` permite desactivarla.
 - **#258** (`jsdom` 31) integrada. Antes, **#259** cambió la aserción de `ChartWithTable.spec.ts`, porque `isVisible()` no resuelve
   la visibilidad de un nodo desmontado del documento con jsdom 31.
-- **#149** sigue aparcada hasta la tablet real. Abiertas solo 2 alertas, las dos de desarrollo: `minimatch`, por
-  `@redocly/openapi-core` y ESLint, y `serialize-javascript`, por `@rollup/plugin-terser` en el service worker del quiosco.
-  Comprobar si la segunda la cierra #149.
+- **#149** sigue aparcada hasta la tablet real. `minimatch` viene de `@redocly/openapi-core` y ESLint; `serialize-javascript`,
+  de `@rollup/plugin-terser` en el service worker del quiosco. Comprobar si la segunda la cierra #149.
 
 **Dependencias del 04-12-2026:**
 
@@ -45,9 +44,15 @@ cobertura y mutación completa). Paquete comprobado: `SHA256SUMS`, firma cosign 
 - **Integradas el 04/05-12-2026:** #264 (digest de Redis), #270, #271 (doctor y mayores de `postgres` ignoradas; Dependabot
   cerró #265), #272, #273, #275 (sustituye a #266) y #279.
 - **#279:** las actualizaciones de seguridad se agrupan en una PR por ecosistema (`*-seguridad` en composer, npm y
-  github-actions). Decisión del propietario: no pasar a intervalo mensual ni bajar el límite de PR abiertas. La primera es
-  #280 (`vue-i18n` 11.4.25 con `@intlify/*`, sustituye a #276-#278): integrar con la CI en verde.
-- **#274** (Loki 3.7.11, Alertmanager 0.35.1): CI de la PR en verde; falta la CI manual completa antes de integrar.
+  github-actions). Decisión del propietario: no pasar a intervalo mensual ni bajar el límite de PR abiertas. La primera,
+  #280 (`vue-i18n` 11.4.25, sustituía a #276-#278), la cerró Dependabot sin integrar («no longer updatable»); `main` sigue
+  en 11.4.24 y no queda alerta abierta de `vue-i18n`.
+- **#274** cerrada: la sustituye **#284** (Mailpit 1.34, Alertmanager 0.35.1, Loki 3.7.11), que necesita la CI manual
+  completa antes de integrarse.
+
+**Dependencias del 08-12-2026:** #281 (parches de spatie), #282 (`action-gh-release` 3.0.5) y #283 (`vue-virtual`,
+`eslint-plugin-vue`) con la CI en verde, para integrar. Alertas abiertas: 7, todas de desarrollo (`minimatch` ×3, `glob` ×2,
+`terser`, `serialize-javascript`); ninguna bloquea (`npm audit --omit=dev`). Revisar de qué dependencias directas cuelgan.
 
 **KronoQR 2.3.0 publicada el 04-11-2026** (PR #233 → `main` `bf36c298`). Plan de correcciones de la 2.3.0 integrado entero
 (bloques 0-23, 25, 32-35); lo recortado el 28-10-2026 tiene destino 2.4.0 (ver «Pendiente → 2.4.0»). Doc 07 cerrado para la
