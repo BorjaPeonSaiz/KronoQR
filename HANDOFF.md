@@ -8,6 +8,10 @@
 
 ## Estado y objetivo actual
 
+> **PROYECTO EN PAUSA desde el 08-12-2026 por orden del propietario.** No se empieza nada (ni verificación, ni ciclo nuevo,
+> ni PR de Dependabot) hasta nueva orden. `main` `c4c9fd60`, sin PR abiertas salvo #149. Al retomar: «Hoja de ruta para
+> cerrar el proyecto» y «Siguiente acción».
+
 **KronoQR 2.3.1 publicada el 05-11-2026** (<https://github.com/BorjaPeonSaiz/KronoQR/releases/tag/v2.3.1>): `main` `0bf869a4`,
 etiqueta `v2.3.1`, `release.yml` 42101845628 en verde al segundo intento (el primero cayó por un 502 de la API de GitHub).
 Versión de parche sin migraciones (`2.3.1 -` en `infra/versions.txt`). CI manual completa en verde (⑧, ⑧b desde `v2.2.1`,
@@ -47,11 +51,11 @@ cobertura y mutación completa). Paquete comprobado: `SHA256SUMS`, firma cosign 
   github-actions). Decisión del propietario: no pasar a intervalo mensual ni bajar el límite de PR abiertas. La primera,
   #280 (`vue-i18n` 11.4.25, sustituía a #276-#278), la cerró Dependabot sin integrar («no longer updatable»); `main` sigue
   en 11.4.24 y no queda alerta abierta de `vue-i18n`.
-- **#274** cerrada: la sustituye **#284** (Mailpit 1.34, Alertmanager 0.35.1, Loki 3.7.11), que necesita la CI manual
-  completa antes de integrarse.
+- **#274** cerrada: la sustituye **#284**.
 
-**Dependencias del 08-12-2026:** #281 (parches de spatie), #282 (`action-gh-release` 3.0.5) y #283 (`vue-virtual`,
-`eslint-plugin-vue`) integradas. Alertas abiertas: 7, todas de desarrollo (`minimatch` ×3, `glob` ×2,
+**Dependencias del 08-12-2026:** #281 (parches de spatie), #282 (`action-gh-release` 3.0.5), #283 (`vue-virtual`,
+`eslint-plugin-vue`) y #284 (Mailpit 1.34, Alertmanager 0.35.1, Loki 3.7.11; CI manual completa 48048846239 en verde)
+integradas; `main` `c4c9fd60`. Alertas abiertas: 7, todas de desarrollo (`minimatch` ×3, `glob` ×2,
 `terser`, `serialize-javascript`); ninguna bloquea (`npm audit --omit=dev`). Revisar de qué dependencias directas cuelgan.
 
 **KronoQR 2.3.0 publicada el 04-11-2026** (PR #233 → `main` `bf36c298`). Plan de correcciones de la 2.3.0 integrado entero
@@ -97,8 +101,33 @@ la nota del inicio remite al índice.
   comercial y las publicaciones para redes viven en la carpeta privada de datos del propietario, no en `docs/`. Con la
   limpieza entran el índice del manual de uso (`docs/cliente/README.md`) y el doc 05 §1/§6 («garantiza» → «facilita»).
 
+## Hoja de ruta para cerrar el proyecto sin tablet real (08-12-2026)
+
+Pregunta del propietario: qué falta para acabar el proyecto sin probar la tablet de forma real. Queda fuera lo de «Pendiente →
+Personas → Tablet real» y el bloque 31 (#149). El resto, por quién lo cierra (el detalle de cada punto está en «Pendiente»):
+
+1. **Código y CI (lo hace Claude):**
+   - a) Verificación final de la 2.3.0, pasos 5 a 14, y el reparto de los 51 hallazgos sin destino (lo decide el propietario).
+   - b) 2.4.0 sin el bloque 31: bloques 24 (entorno de desarrollo, medio), 26 (módulos por puertos y purga, medio-alto),
+     27 (Rector bloqueante, ~227 ficheros, alto y mecánico), 28 (E2E real contra API y PostgreSQL, alto), 29 (copias fuera
+     del runtime, medio) y 30 (red interna, medio); tareas 22.7, 23.1, 23.2 (V23-1-DV-2, el único 🟠), 33.1, 33.7,
+     33.9-33.11, 33.13, 34.2; alias de `RenamedQueuedClasses`.
+   - c) Unos 40 defectos y deudas de «Pendiente → Código, Contrato, Frontend, CI y pruebas» (casi todos pequeños), más los
+     8 restos de septiembre «por comprobar».
+   - d) Publicar la 2.4.0 como versión de cierre.
+2. **Decisiones del propietario:** «Pendiente → Personas → Decidir» (auditor y detalle de jornada con ADR, rol de
+   `--acknowledge`, portal con incidencias/ausencias, credenciales para el responsable, códigos de recuperación del 2FA,
+   RF-ID-08), `make fresh` de la BD de desarrollo y licencia de la demo.
+3. **Terceros (no se cierra con código):** validación jurídica (asesoría y DPO), instalación limpia por una persona ajena,
+   k6 en VPS de referencia y revisión externa RS-11.
+
+**Orden propuesto:** verificación 2.3.0 y reparto → abrir ciclo 2.4.0 → defectos de 1c → bloques 24, 29, 30, 26, 28 → 27
+(Rector) al final → publicar la 2.4.0. Con eso el producto queda cerrado en lo técnico; lo del punto 3 depende de personas.
+
 ## Siguiente acción
 
+0. **Nada hasta nueva orden del propietario** (pausa del 08-12-2026). Al retomar, preguntarle por dónde empezar:
+   verificación de la 2.3.0 (paso 5) o abrir ya la 2.4.0.
 1. Si el propietario reactiva la demo: README §7.1, la fila «Probarlo» de la tabla «En 30 segundos», el punto «Producto instalable» y §8.
 2. **Abrir ciclo** en `VERSION` e `infra/versions.txt` (`2.3.2 *` o `2.4.0 *`) **antes** de añadir cualquier migración.
 3. Seguir la verificación final de la 2.3.0 desde el paso 5 (tanda 3) y llevar al propietario el reparto de los hallazgos sin
