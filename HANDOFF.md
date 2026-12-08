@@ -33,17 +33,26 @@ cobertura y mutación completa). Paquete comprobado: `SHA256SUMS`, firma cosign 
     Revisar si una versión posterior de `vue-router` permite desactivarla.
 - **#258** (`jsdom` 31) integrada. Antes, **#259** cambió la aserción de `ChartWithTable.spec.ts`, porque `isVisible()` no resuelve
   la visibilidad de un nodo desmontado del documento con jsdom 31.
-- **#149** sigue aparcada hasta la tablet real. Abiertas solo 2 alertas, las dos de desarrollo: `minimatch`, por
-  `@redocly/openapi-core` y ESLint, y `serialize-javascript`, por `@rollup/plugin-terser` en el service worker del quiosco.
-  Comprobar si la segunda la cierra #149.
+- **#149** sigue aparcada hasta la tablet real. `minimatch` viene de `@redocly/openapi-core` y ESLint; `serialize-javascript`,
+  de `@rollup/plugin-terser` en el service worker del quiosco. Comprobar si la segunda la cierra #149.
 
 **Dependencias del 04-12-2026:**
 
 - **#269 integrada:** Symfony 8.2 (la 8.1 no tiene parche para los avisos de `http-kernel` y `routing`) y `laravel/framework`
   13.45; Guzzle se mantiene en la 7. BusyBox 1.37.0-r32 en la imagen de postgres (CVE-2026-140044). `America/Havana` en
   `SITE_WALL_CLOCK_KNOWN_SKEW` mientras la base tz del runner vaya por delante de la de PostgreSQL (como Winnipeg).
-- **#264** (digest de Redis, con el digest copiado a `compose.prod.yaml`), **#266** y **#270**: integrar con la CI en verde.
-- **#265** (postgres 19) no se integra: contradice ADR-003. `dependabot.yml` ignora ya las mayores de `postgres`.
+- **Integradas el 04/05-12-2026:** #264 (digest de Redis), #270, #271 (doctor y mayores de `postgres` ignoradas; Dependabot
+  cerró #265), #272, #273, #275 (sustituye a #266) y #279.
+- **#279:** las actualizaciones de seguridad se agrupan en una PR por ecosistema (`*-seguridad` en composer, npm y
+  github-actions). Decisión del propietario: no pasar a intervalo mensual ni bajar el límite de PR abiertas. La primera,
+  #280 (`vue-i18n` 11.4.25, sustituía a #276-#278), la cerró Dependabot sin integrar («no longer updatable»); `main` sigue
+  en 11.4.24 y no queda alerta abierta de `vue-i18n`.
+- **#274** cerrada: la sustituye **#284** (Mailpit 1.34, Alertmanager 0.35.1, Loki 3.7.11), que necesita la CI manual
+  completa antes de integrarse.
+
+**Dependencias del 08-12-2026:** #281 (parches de spatie), #282 (`action-gh-release` 3.0.5) y #283 (`vue-virtual`,
+`eslint-plugin-vue`) integradas. Alertas abiertas: 7, todas de desarrollo (`minimatch` ×3, `glob` ×2,
+`terser`, `serialize-javascript`); ninguna bloquea (`npm audit --omit=dev`). Revisar de qué dependencias directas cuelgan.
 
 **KronoQR 2.3.0 publicada el 04-11-2026** (PR #233 → `main` `bf36c298`). Plan de correcciones de la 2.3.0 integrado entero
 (bloques 0-23, 25, 32-35); lo recortado el 28-10-2026 tiene destino 2.4.0 (ver «Pendiente → 2.4.0»). Doc 07 cerrado para la
@@ -335,6 +344,10 @@ lo obliga) y la incidencia del fichaje anterior al alta.
   obliga a actualizar la protección o las PR quedan bloqueadas.
 - Una PR de Dependabot de imágenes necesita CI manual completa antes de integrar (la del PR no corre ⑧; Loki 3.7.8 sin `/bin/sh`
   rompió ⑧).
+- Tocar `dependabot.yml` dispara al integrarse una pasada de todos los ecosistemas (llega la tanda del lunes ese mismo día).
+  Con `strict`, cada merge deja atrás las demás PR: `gh pr update-branch` y su CI, una a una; si choca el lock, `@dependabot rebase`.
+- ⑧b puede caer al instalar la versión anterior por el límite anónimo de Docker Hub (`toomanyrequests`, salida 4 con vuelta
+  atrás): no es del cambio; `gh run rerun <run> --failed`.
 - gitleaks marca cualquier literal `NOMBRE_KEY=valor`, también en pruebas: afirmar el valor sin el nombre delante.
 - Al tocar `docs/api/openapi.yaml`, regenerar los **tres** clientes (`npm run api:generate` en cada SPA).
 - Una clave nueva de `installation_settings` va en cinco sitios (`SettingKey`, `propertyNames` de `UpdateSettingsRequest`,
