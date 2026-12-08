@@ -346,6 +346,8 @@ lo obliga) y la incidencia del fichaje anterior al alta.
   rompió ⑧).
 - Tocar `dependabot.yml` dispara al integrarse una pasada de todos los ecosistemas (llega la tanda del lunes ese mismo día).
   Con `strict`, cada merge deja atrás las demás PR: `gh pr update-branch` y su CI, una a una; si choca el lock, `@dependabot rebase`.
+- ⑧b puede caer al instalar la versión anterior por el límite anónimo de Docker Hub (`toomanyrequests`, salida 4 con vuelta
+  atrás): no es del cambio; `gh run rerun <run> --failed`.
 - gitleaks marca cualquier literal `NOMBRE_KEY=valor`, también en pruebas: afirmar el valor sin el nombre delante.
 - Al tocar `docs/api/openapi.yaml`, regenerar los **tres** clientes (`npm run api:generate` en cada SPA).
 - Una clave nueva de `installation_settings` va en cinco sitios (`SettingKey`, `propertyNames` de `UpdateSettingsRequest`,
