@@ -1311,7 +1311,7 @@ services:
   # TLS: un solo contenedor para las dos sondas HTTP.
   blackbox-exporter:
     profiles: [observability]
-    image: prom/blackbox-exporter:v0.29.1
+    image: prom/blackbox-exporter:v0.30.0
     # Sin root (S3, R4-SC-09): solo hace sondas HTTP, le basta `nobody`. Sin `user:` la imagen
     # corria como uid 0.
     user: "65534:65534"
