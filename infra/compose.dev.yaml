@@ -760,7 +760,7 @@ services:
   # exportador sirve la comprobacion de caducidad del certificado TLS que anade
   # la tarea 3.2.
   blackbox-exporter:
-    image: prom/blackbox-exporter:v0.29.1
+    image: prom/blackbox-exporter:v0.30.0
     container_name: kronoqr-blackbox-exporter
     command:
       - --config.file=/etc/blackbox_exporter/blackbox.yml
