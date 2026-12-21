@@ -522,7 +522,7 @@ services:
 
   #--- 11 · Correo de desarrollo ----------------------------------------------
   mailpit:
-    image: axllent/mailpit:v1.34
+    image: axllent/mailpit:v1.35
     container_name: kronoqr-mailpit
     environment:
       MP_MAX_MESSAGES: "500"
@@ -724,7 +724,7 @@ services:
   # OTEL_EXPORTER_OTLP_ENDPOINT no tendria a donde apuntar y la traza completa
   # del fetch del quiosco a la consulta SQL no se podria seguir en Grafana.
   tempo:
-    image: grafana/tempo:2.10.10
+    image: grafana/tempo:2.10.11
     container_name: kronoqr-tempo
     entrypoint: ["/tempo"]
     command: ["-config.file=/etc/tempo/tempo.yaml", "-config.expand-env=true"]
@@ -760,7 +760,7 @@ services:
   # exportador sirve la comprobacion de caducidad del certificado TLS que anade
   # la tarea 3.2.
   blackbox-exporter:
-    image: prom/blackbox-exporter:v0.29.1
+    image: prom/blackbox-exporter:v0.30.0
     container_name: kronoqr-blackbox-exporter
     command:
       - --config.file=/etc/blackbox_exporter/blackbox.yml
