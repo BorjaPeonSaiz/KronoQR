@@ -1279,7 +1279,7 @@ services:
   # backend ni arranca, y el fichaje no depende de que este contenedor viva).
   tempo:
     profiles: [observability]
-    image: grafana/tempo:2.10.10
+    image: grafana/tempo:2.10.11
     entrypoint: ["/tempo"]
     command: ["-config.file=/etc/tempo/tempo.yaml", "-config.expand-env=true"]
     depends_on:
@@ -1311,7 +1311,7 @@ services:
   # TLS: un solo contenedor para las dos sondas HTTP.
   blackbox-exporter:
     profiles: [observability]
-    image: prom/blackbox-exporter:v0.29.1
+    image: prom/blackbox-exporter:v0.30.0
     # Sin root (S3, R4-SC-09): solo hace sondas HTTP, le basta `nobody`. Sin `user:` la imagen
     # corria como uid 0.
     user: "65534:65534"
