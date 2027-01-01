@@ -26,8 +26,9 @@ use Monolog\Processor\PsrLogMessageProcessor;
  * `scheduler.command_failed` (`LogScheduledCommandFailure`).
  *
  * El log del contenedor es la salida de error de su proceso principal: en
- * `scheduler`, `php artisan schedule:work`, PID 1 porque el *entrypoint* hace
- * `exec`. `/proc/1/fd/2` es ese mismo descriptor, y cualquier proceso del
+ * `scheduler`, el init de Docker (`init: true` en el compose), que lanza
+ * `php artisan schedule:work` con su misma salida y su mismo usuario.
+ * `/proc/1/fd/2` es ese mismo descriptor, y cualquier proceso del
  * contenedor con el mismo usuario puede abrirlo y escribir: lo que se escribe
  * ahi es lo que ensena `docker compose logs scheduler`.
  *
