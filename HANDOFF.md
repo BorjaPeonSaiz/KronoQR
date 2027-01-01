@@ -8,10 +8,17 @@
 ## Estado y objetivo actual
 
 > **PROYECTO EN PAUSA desde el 08-12-2026 por orden del propietario.** No se empieza nada (ni verificación, ni ciclo nuevo,
-> ni PR de Dependabot) hasta nueva orden. `main` `c4c9fd60`. PR abiertas el 28-12-2026, todas de Dependabot: #149 y #290 a #293.
+> ni PR de Dependabot) hasta nueva orden. Única excepción, pedida por el propietario el 01-01-2027: sanear el Docker local y los
+> arreglos #296, #297 y #298. `main` `376df923`. PR abiertas el 02-01-2027, todas de Dependabot: #149, #290, #295, #299 y #300.
 
 - **Última versión: 2.3.1**, publicada el 05-11-2026 (`main` `0bf869a4`, etiqueta `v2.3.1`), sin migraciones y con la CI manual
   completa en verde. La 2.3.0 salió el 04-11-2026 (PR #233, `bf36c298`). Lo recortado va a la 2.4.0.
+- **Sin publicar en `main` tras la 2.3.1** (01-01-2027, sin migraciones):
+  - #297 (`25d37d54`): phpredis fijado en la 6.3.0, 16 paquetes de Composer por avisos de seguridad y `RetentionTest` sin años a
+    mano (fallaba desde el 1 de enero; el producto estaba bien).
+  - #296 (`c3f30129`): `init: true` en `scheduler`; acumulaba unos 77 procesos zombis por hora.
+  - #298 (`376df923`): los bloqueos del planificador se vacían al arrancar; una tarea cortada al parar podía quedarse sin correr
+    hasta 24 h.
 - **Objetivo al parar (orden del 05-11-2026):** llevar la 2.3.1 a la demo y cerrar la verificación final de la 2.3.0.
 - **Verificación final de la 2.3.0:** pasos 1 a 4 de 14. Registros en
   `docs/verificacion/2.3.0-verificacion-final-tanda-{1,2,3}.md` (la 3 solo tiene la cabecera); método en
@@ -21,20 +28,24 @@
 - **Demo `kronoqr.kodigolab.es`: deshabilitada** (04-12-2026); estaba en la 2.2.1. La gestiona el propietario. Sus datos de acceso
   y el vídeo del TFM no van nunca en el repositorio.
 - **Material comercial fuera del repositorio** (23-11-2026): es público, y la guía comercial y las publicaciones son privadas.
+- **Vídeo de demostración, en curso** (encargo del 01-01-2027): copia local `../KronoQR-video`, rama `feat/demo-video`, sin commit ni
+  push. Grabado el capítulo 2; el resto espera el visto bueno del propietario sobre la voz y el ritmo.
 - **Local:** las tres SPA en `https://localhost/{admin,portal,kiosk}/`. La base no tiene licencia, así que la presencia en tiempo
-  real con licencia no se ha probado en local. `.env` con `BACKUP_DB_USERNAME=fichaje_backup` (rol de `03-backup-role.sh`).
+  real con licencia no se ha probado en local. Tras el #298, `make build` antes de
+  `make up`. `.env` con `BACKUP_DB_USERNAME=fichaje_backup` (rol de `03-backup-role.sh`).
 
 **Decisiones vigentes de dependencias** (no volver a subirlas sin leer el motivo):
 
 - `rector-laravel` se queda en la 2.5: la 2.7 trae un paquete abandonado que hace fallar `composer audit`.
 - `vue-router` se queda en la 5.4 (propietario, 24-11-2026): la 5.5 escribe siempre en `sessionStorage` y choca con ADR-052.
-- `endroid/qr-code` se queda en la 6.1: la 6.2 exige PHP 8.5. `config.platform.php` es 8.4.25. Guzzle sigue en la 7.
+- `endroid/qr-code` se queda en la 6.1: la 6.2 exige PHP 8.5. `config.platform.php` es 8.4.25.
+- phpredis se queda en la 6.3.0 hasta subir antes el instalador de extensiones (#297; detalle en `docs/pendientes.md`).
 - #149 (`vite-plugin-pwa` 2.0) espera a la tablet real. Comprobar si cierra la alerta de `serialize-javascript`.
 - `America/Havana` está en `SITE_WALL_CLOCK_KNOWN_SKEW` mientras la base tz del runner vaya por delante de la de PostgreSQL.
 - Dependabot agrupa las actualizaciones de seguridad en una PR por ecosistema (#279). Ni intervalo mensual ni menos PR abiertas.
 - `vue-i18n` sigue en la 11.4.24: la PR de seguridad #280 se cerró sin integrar y no queda alerta.
-- Alertas abiertas el 08-12-2026: 7, todas de desarrollo (`minimatch` ×3, `glob` ×2, `terser`, `serialize-javascript`); ninguna
-  bloquea. Falta ver de qué dependencias directas cuelgan.
+- Alertas abiertas el 01-01-2027: 12, todas npm de desarrollo (`minimatch` ×6, `glob` ×3, `js-yaml`, `terser`,
+  `serialize-javascript`); la de `js-yaml` es alta. Ninguna bloquea. Falta ver de qué dependencias directas cuelgan.
 
 ## Hoja de ruta para cerrar el proyecto sin tablet real (08-12-2026)
 

@@ -55,6 +55,8 @@ lo obliga) y la incidencia del fichaje anterior al alta.
   (3.12); índice parcial de `scan_events(occurred_at)` (3.11); señales de `update.sh` durante su propia vuelta atrás;
   R3-CH-03 (500 frente a 503 con Redis caído); `LOG_RETENTION_HOURS` en `product:doctor`; alcance `manager_user_uuid` del
   responsable.
+- Sin la línea `QR_SIGNING_KEY_PREVIOUS_ID=` en el `.env` (borrada, no vacía), imprimir una tarjeta responde 500 en vez de tratarla
+  como «sin clave anterior»: `config()` exige cadena. El instalador la escribe vacía (visto el 02-01-2027).
 
 ## Contrato y documentación
 
@@ -80,6 +82,8 @@ lo obliga) y la incidencia del fichaje anterior al alta.
 - ~50 botones primarios sueltos del panel a `BaseButton`; idiomas en trozos también en el portal (como 14.6 en el panel).
 - axe del quiosco solo en inglés; sin dobles para las incidencias `discarded_scan`/`scan_before_revocation`.
 - Una tarjeta que ZXing nunca decodifica deja el quiosco en `scan-idle` en silencio (candidato a aviso pasivo «usa tu PIN»).
+- Tras usar «Pausa», el aviso «Pausa desarmada.» se queda en la pantalla de espera para quien venga después y encoge el recuadro
+  del lector (`useBreakIntent.ts`; visto el 02-01-2027 al grabar la demostración).
 
 ## CI y pruebas
 
