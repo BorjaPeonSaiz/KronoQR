@@ -105,6 +105,10 @@ lo obliga) y la incidencia del fichaje anterior al alta.
 - `GeneratedFilesInventoryTest` falla si corre en el mismo proceso que Feature; la suite Integration completa en local se aborta
   por memoria (256 MB) en `Row.php`.
 - Valorar sacar Rector de ① (tope subido de 6 a 10 min en #220).
+- **phpredis fijado en la 6.3.0** (#297): la 6.4.0 no compila con el `php-extension-installer` fijado por digest. Subir primero el
+  instalador a la 2.13.3 o posterior y después phpredis, en `infra/docker/php/Dockerfile`. El `sed` del paso «Construir las
+  imagenes de la version anterior» de `gates.yml` fija lo mismo en los árboles antiguos: retirarlo cuando la versión de partida
+  de ⑧b ya lo traiga.
 - Ventana de 503 de una actualización sin medir con una base con volumen (V6-DV-9); `--mode pitr` del simulacro no verifica la
   cadena; `limit_conn` de la VLAN del quiosco diferido (R3-DV-05); imágenes de observabilidad por versión, sin digest.
 

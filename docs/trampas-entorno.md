@@ -49,8 +49,11 @@ Leer la sección que toque antes de operar. Estaba en `HANDOFF.md` y se movió a
   `git show rev:Makefile > Makefile`.
 - Un agente que corre cobertura con ruta de Windows deja `backend/C：/…` (U+F03A): `rm -rf "$(printf 'backend/C\357\200\272')"`
   antes de `git add`. Hay un directorio `C:` sin seguimiento en `backend/` con restos antiguos. Añadir siempre rutas explícitas.
-- **Redis local con AOF corrupto** tras apagar el portátil con Docker en marcha: `make down` antes de apagar; reparar con
-  `redis-check-aof --fix` como indica `doctor.sh`.
+- **Redis local con AOF corrupto** tras apagar o suspender el portátil con Docker en marcha (la última, el 29-12-2026, al
+  suspender): antes, `make down` o `docker compose -f infra/compose.dev.yaml stop`; reparar con `redis-check-aof --fix` como
+  indica `doctor.sh`.
+- PHPStan en `kronoqr-app` da 10 falsos `argument.unknownDefaultValue` por el bind mount; en una copia dentro del contenedor, 0.
+  Copiar también `vendor`: con `vendor` enlazado simbólicamente, Pest no vale.
 - `main` local se queda atrás: actualizarlo antes de cambiar a él (llegó a ir 1 044 commits atrasado).
 - La webcam del portátil no vale para juzgar el enfoque (Windows Studio Effects recorta y desenfoca; sin autoenfoque: 30-50 cm).
 - `node-exporter` en Docker Desktop sin `rslave`; `EspacioEnDiscoBajo` y `MetricasDelAnfitrionAusentes` solo en Linux.
