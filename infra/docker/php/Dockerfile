@@ -52,6 +52,12 @@ COPY --from=mlocati/php-extension-installer:2@sha256:ac4b252c153a9f6de5578ff2c41
 # sin acotar, a diferencia de infra/docker/postgres/Dockerfile: PHP no es un
 # paquete de Alpine en esta imagen (la oficial lo compila de fuente), asi que
 # nada de lo que `apk` pueda subir cambia la version del producto.
+#
+# `redis` VA CON VERSION. Sin ella, PECL sirve la ultima estable y una version nueva entra sola en
+# la imagen. El 22-12-2026 salio la 6.4.0, que pregunta una opcion mas al compilar (phpser); el
+# instalador fijado arriba no la conoce, sus respuestas se corren una posicion y la compilacion
+# falla. La 6.3.0 es la que llevaba la imagen hasta entonces. Para subirla hace falta antes el
+# instalador 2.13.3 o posterior.
 ARG APK_INDEX_STAMP=local
 RUN set -eux; \
   echo "apk index stamp: ${APK_INDEX_STAMP}"; \
@@ -59,7 +65,7 @@ RUN set -eux; \
   install-php-extensions \
   pdo_pgsql \
   pgsql \
-  redis \
+  redis-6.3.0 \
   sodium \
   intl \
   zip \
