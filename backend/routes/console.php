@@ -5,6 +5,7 @@ declare(strict_types=1);
 use App\Support\Scheduling\LogScheduledCommandFailure;
 use App\Support\Scheduling\ScheduledTaskOutput;
 use App\Support\Scheduling\SchedulerHeartbeat;
+use App\Support\Scheduling\SchedulerLocks;
 use Illuminate\Support\Facades\Schedule;
 
 /*
@@ -42,6 +43,13 @@ use Illuminate\Support\Facades\Schedule;
  * `ScheduledTaskOutputTest` (Architecture) falla si una tarea `Schedule::command()`
  * no pasa por el ayudante, en segundo plano o en primero.
  */
+
+/*
+ * Los bloqueos de `withoutOverlapping()` de TODAS las tareas de este fichero, en el
+ * disco del contenedor y no en Redis: una tarea cortada al parar el planificador
+ * dejaba el suyo puesto hasta 24 horas. Ver `SchedulerLocks`.
+ */
+Schedule::useCache(SchedulerLocks::STORE);
 
 /*
  * El latido del planificador (bloque 9 de la 2.3.0, O1). Cada minuto toca un
