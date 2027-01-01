@@ -911,6 +911,11 @@ services:
   scheduler:
     <<: *app-image
     command: ["scheduler"]
+    # Un init (`docker-init`) como PID 1, delante de `schedule:work`. Las tareas con
+    # `runInBackground()` dejan huerfano su proceso al terminar `schedule:run`, el nucleo se lo
+    # entrega al PID 1 y PHP no recoge hijos que no ha lanzado: cada tarea dejaba un zombi hasta
+    # reiniciar el contenedor (5.479 en tres dias). El init los recoge y reenvia SIGTERM.
+    init: true
     # Lanza las copias: escribe `daily/` y `base/` ademas de `metrics/` y
     # `reports/retention` (A3-R2; con la clave, A3-R1 sigue abierto, ADR-042).
     volumes:
