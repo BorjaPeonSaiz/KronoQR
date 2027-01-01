@@ -261,6 +261,9 @@ main() {
     # El latido inicial del `healthcheck` (SchedulerHeartbeat::PATH): sin el, el servicio no
     # seria `healthy` hasta su primer minuto de bucle. Cada minuto lo renueva una tarea propia.
     touch /tmp/kronoqr-scheduler-heartbeat
+    # Los bloqueos que dejaron las tareas cortadas en la parada anterior (SchedulerLocks::PATH):
+    # `stop` y `start` conservan /tmp, y aqui no corre todavia ninguna tarea.
+    rm -rf /tmp/kronoqr-scheduler-locks
     exec php "${APP_PATH}/artisan" schedule:work
     ;;
   *)
