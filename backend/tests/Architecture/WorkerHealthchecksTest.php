@@ -25,6 +25,8 @@ use Tests\Architecture\Support\Repo;
  *     la clase que lo escribe y en el entrypoint que lo siembra;
  *   · que ninguna sonda haga depender el arranque del fichaje de otro servicio
  *     (regla dura 19): nada en `depends_on` espera a estos tres;
+ *   · que el planificador lleve un init que recoja los procesos de sus tareas en
+ *     segundo plano;
  *   · y que Loki, que no puede tener sonda propia (imagen sin shell), la tenga
  *     desde Blackbox.
  */
@@ -139,6 +141,15 @@ it('comprueba el planificador por la edad del fichero de latido que escribe Sche
         ->toContain('Schedule::call(new SchedulerHeartbeat)')
         ->toContain("->name('scheduler:heartbeat')")
         ->toContain('->everyMinute()');
+})->with(composesConProcesosDeFondo())->group('RNF-D-01', 'RF-PR-04');
+
+it('arranca el planificador detras de un init que recoge los procesos de sus tareas en segundo plano', function (string $compose): void {
+    // Sin el, el PID 1 es `schedule:work`, que no recoge los huerfanos de `runInBackground()`:
+    // un zombi por tarea hasta reiniciar el contenedor.
+    expect(Repo::contents('backend/routes/console.php'))->toContain('->runInBackground()');
+    expect(valorEn(serviciosDe($compose), 'scheduler', 'init'))->toBeTrue(
+        $compose.': `scheduler` no declara `init: true` y acumulara procesos zombis.'
+    );
 })->with(composesConProcesosDeFondo())->group('RNF-D-01', 'RF-PR-04');
 
 it('no hace que ningun servicio espere a que Horizon, el planificador o Reverb esten sanos (regla dura 19)', function (string $compose): void {

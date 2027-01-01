@@ -583,6 +583,11 @@ it('suelta la particion vencida con su ancla sellada y deja la cadena verificabl
             $migrator->statement($statement);
         }
 
+        // Las que hay de verdad: la migracion crea la del ano en curso y la siguiente, asi que la
+        // lista crece cada 1 de enero.
+        $particiones = (new DatabaseAuditPartitionArchive($migrator))->attachedYears();
+        expect($particiones)->toContain(2026, 2027, 2031);
+
         $trail = new DatabaseAuditTrail($migrator);
 
         foreach ([1, 2, 3] as $n) {
@@ -607,7 +612,7 @@ it('suelta la particion vencida con su ancla sellada y deja la cadena verificabl
 
         // 1. La particion ya no esta y NO se ha borrado ni una fila con DELETE:
         //    el ano entero se solto de golpe.
-        expect((new DatabaseAuditPartitionArchive($migrator))->attachedYears())->toBe([2027, 2031]);
+        expect((new DatabaseAuditPartitionArchive($migrator))->attachedYears())->toBe(array_values(array_diff($particiones, [2026])));
 
         // 2. El ancla quedo sellada, con el rol que la solto.
         /** @var object{partition_year: int, row_count: int, sealed_by: string, last_hash: string}|null $anchor */
@@ -671,6 +676,11 @@ it('no suelta ninguna particion si la cuenta responsable deja de estar activa an
             $migrator->statement($statement);
         }
 
+        // Las que hay de verdad: la migracion crea la del ano en curso y la siguiente, asi que la
+        // lista crece cada 1 de enero.
+        $particiones = (new DatabaseAuditPartitionArchive($migrator))->attachedYears();
+        expect($particiones)->toContain(2026, 2027, 2031);
+
         $trail = new DatabaseAuditTrail($migrator);
 
         foreach ([1, 2, 3] as $n) {
@@ -703,7 +713,7 @@ it('no suelta ninguna particion si la cuenta responsable deja de estar activa an
         expect(fn (): mixed => $retention->handle(RetentionRunCommand::execute($token, 7)))
             ->toThrow(RetentionResponsibleNotActive::class);
 
-        expect((new DatabaseAuditPartitionArchive($migrator))->attachedYears())->toBe([2026, 2027, 2031])
+        expect((new DatabaseAuditPartitionArchive($migrator))->attachedYears())->toBe($particiones)
             ->and($migrator->table(AuditLogSchema::ANCHORS_TABLE)->count())->toBe(0)
             ->and($migrator->table('audit_log')->count())->toBe($antes);
     } finally {
@@ -725,6 +735,11 @@ it('aborta sin soltar nada cuando la cadena de la particion no verifica', functi
         foreach (AuditLogSchema::createPartitionStatements(2031) as $statement) {
             $migrator->statement($statement);
         }
+
+        // Las que hay de verdad: la migracion crea la del ano en curso y la siguiente, asi que la
+        // lista crece cada 1 de enero.
+        $particiones = (new DatabaseAuditPartitionArchive($migrator))->attachedYears();
+        expect($particiones)->toContain(2026, 2027, 2031);
 
         $trail = new DatabaseAuditTrail($migrator);
 
@@ -748,7 +763,7 @@ it('aborta sin soltar nada cuando la cadena de la particion no verifica', functi
             ->toThrow(AuditPartitionNotPurgeable::class);
 
         // La particion sigue donde estaba, sin ancla y con sus tres filas.
-        expect((new DatabaseAuditPartitionArchive($migrator))->attachedYears())->toBe([2026, 2027, 2031])
+        expect((new DatabaseAuditPartitionArchive($migrator))->attachedYears())->toBe($particiones)
             ->and($migrator->table(AuditLogSchema::ANCHORS_TABLE)->count())->toBe(0)
             ->and($migrator->table('audit_log_2026')->count())->toBe(3);
     } finally {

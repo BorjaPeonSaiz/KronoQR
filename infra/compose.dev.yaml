@@ -367,6 +367,9 @@ services:
     <<: *php-image
     container_name: kronoqr-scheduler
     command: ["scheduler"]
+    # Recoge los procesos huerfanos de `runInBackground()`. Igual que en compose.prod.yaml, donde
+    # se explica.
+    init: true
     # Ver el comentario del servicio `app`: un `environment:` propio SUSTITUYE
     # el de x-php-image, no lo amplia.
     environment:
