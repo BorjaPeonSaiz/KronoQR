@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Support\Scheduling\SchedulerLocks;
 use Illuminate\Support\Str;
 
 return [
@@ -140,6 +141,14 @@ return [
                 env('CACHE_STORE', 'database'),
                 'file',
             ],
+        ],
+
+        // Los bloqueos de `withoutOverlapping()`, en el disco del contenedor `scheduler` y no en
+        // Redis, que los conservaba tras una parada. Ver {@see SchedulerLocks}.
+        SchedulerLocks::STORE => [
+            'driver' => 'file',
+            'path' => SchedulerLocks::PATH,
+            'lock_path' => SchedulerLocks::PATH,
         ],
 
     ],

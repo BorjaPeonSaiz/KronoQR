@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Support\Scheduling\SchedulerHeartbeat;
+use App\Support\Scheduling\SchedulerLocks;
 use Symfony\Component\Yaml\Yaml;
 use Tests\Architecture\Support\AlertRules;
 use Tests\Architecture\Support\Repo;
@@ -162,6 +163,18 @@ it('no hace que ningun servicio espere a que Horizon, el planificador o Reverb e
         }
     }
 })->with(composesConProcesosDeFondo())->group('RNF-D-01', 'RF-AT-10');
+
+it('vacia los bloqueos de las tareas antes de arrancar el planificador', function (): void {
+    // Una tarea en segundo plano cortada al parar no suelta su bloqueo, y /tmp sobrevive a un
+    // `stop` y `start`. Despues de `schedule:work` seria tarde: soltaria el de una tarea viva.
+    $entrypoint = Repo::contents('infra/docker/php/entrypoint.sh');
+    $vaciado = strpos($entrypoint, 'rm -rf '.SchedulerLocks::PATH."\n");
+    $arranque = strpos($entrypoint, 'artisan" schedule:work');
+
+    expect($vaciado)->toBeInt()
+        ->and($arranque)->toBeInt()
+        ->and($vaciado)->toBeLessThan((int) $arranque);
+})->group('RNF-D-01', 'RF-PR-04');
 
 it('sondea Loki desde Blackbox porque su imagen no trae shell', function (): void {
     $prometheus = Repo::contents('infra/observability/prometheus/prometheus.yml.template');
