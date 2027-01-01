@@ -984,6 +984,10 @@ jobs:
         run: |
           set -euo pipefail
           old="${{ steps.anterior.outputs.old_version }}"
+          # Los arboles anteriores al 01-01-2027 (la 2.3.1 incluida) instalan `redis` sin version y
+          # ya no compilan con phpredis 6.4. Se les fija la 6.3.0, la ultima con la que se
+          # construyeron. No hace nada en los arboles que ya la fijan.
+          sed -i -E 's/^( +)redis \\$/\1redis-6.3.0 \\/' anterior/infra/docker/php/Dockerfile
           make -C anterior build-ci-images IMAGES="postgres app nginx" BUILDX_CACHE=gha APP_VERSION="${old}" ${APK_INDEX_STAMP_OVERRIDE:+APK_INDEX_STAMP=$APK_INDEX_STAMP_OVERRIDE}
           docker tag kronoqr/app:ci      "kronoqr/php:${old}"
           docker tag kronoqr/postgres:ci "kronoqr/postgres:${old}"
