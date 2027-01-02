@@ -28,7 +28,7 @@
 - **Demo `kronoqr.kodigolab.es`: deshabilitada** (04-12-2026); estaba en la 2.2.1. La gestiona el propietario. Sus datos de acceso
   y el vídeo del TFM no van nunca en el repositorio.
 - **Material comercial fuera del repositorio** (23-11-2026): es público, y la guía comercial y las publicaciones son privadas.
-- **Vídeo de demostración, hecho** (02-01-2027): demo completa de 6 min 16 s y tres verticales para redes. Solo en local
+- **Vídeo de demostración, hecho** (02-01-2027): demo completa de unos 6 minutos y tres verticales para redes. Solo en local
   (`../KronoQR-video`, rama `feat/demo-video`, sin commit ni push). Los fallos vistos al grabar, en `docs/pendientes.md`.
 - **Local:** las tres SPA en `https://localhost/{admin,portal,kiosk}/`. La base no tiene licencia, así que la presencia en tiempo
   real con licencia no se ha probado en local. Tras el #298, `make build` antes de
