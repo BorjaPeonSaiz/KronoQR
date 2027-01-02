@@ -84,6 +84,19 @@ lo obliga) y la incidencia del fichaje anterior al alta.
 - Una tarjeta que ZXing nunca decodifica deja el quiosco en `scan-idle` en silencio (candidato a aviso pasivo «usa tu PIN»).
 - Tras usar «Pausa», el aviso «Pausa desarmada.» se queda en la pantalla de espera para quien venga después y encoge el recuadro
   del lector (`useBreakIntent.ts`; visto el 02-01-2027 al grabar la demostración).
+- **Vistos el 02-01-2027 al grabar la demostración** (sin corregir):
+  - Informe por periodo del panel: la rejilla mide como mínimo 93,25 rem (1492 px; `PeriodReportTable.vue:90-123`) y `main` no pasa
+    de `max-w-6xl` (1120 px útiles; `AppShellView.vue:255`). Las últimas columnas quedan fuera también en Full HD y solo se llega a
+    ellas desplazando la tabla.
+  - Detalle de una incidencia de turno sin cerrar: salen `open_minutes` y `threshold_minutes` en bruto. `incidentContext.ts` no los
+    traduce a propósito, porque el contrato no confirma la pareja: empezar por `IncidentContext` en `openapi.yaml`. De paso, el
+    contrato dice `skew_seconds` y el servidor envía `clock_skew_seconds` y `threshold_seconds`
+    (`DetectAttendanceAnomalies.php:483`).
+  - Presencia e Incidencias: `truncate` corta textos aunque sobre sitio en la pantalla, y sin `title` no se pueden leer enteros
+    (`PresenceTable.vue:177-198`, `IncidentTable.vue:132-184`).
+  - En un móvil, las tablas del panel y la de tramos del portal se cortan por la derecha y hay que desplazarlas de lado.
+  - ZXing leyó el QR de 1 de 12 tarjetas solo con la tarjeta girada hacia un lado (cámara simulada, de −6° a +6°). Con la mano en
+    movimiento acaba leyéndolo. Repetir con la tablet y una tarjeta impresa antes de tocar nada.
 
 ## CI y pruebas
 
@@ -141,6 +154,13 @@ lo obliga) y la incidencia del fichaje anterior al alta.
   `--acknowledge` de la conciliación exige rol (hoy cualquier cuenta de gestión, D7); señal persistente de «tarjeta entregada y
   PIN sin emitir»; asiento nominal por fila en el listado de ausencias (`sick_leave`); portal con incidencias o ausencias,
   credenciales visibles para el responsable, códigos de recuperación del 2FA, RF-ID-08 con el portal en internet.
+- **Decidir, visto al grabar la demostración** (hoy el código hace lo que dice la especificación):
+  - Un fichaje sin conexión que llega más de 15 min tarde abre una incidencia «Desfase de reloj» aunque el reloj vaya bien: el
+    desfase se mide como recepción menos hora del fichaje. RN-15 pide esa revisión; lo confuso es el nombre. Opciones: un tipo o un
+    texto propio para «llegó tarde de la cola».
+  - Con conexión, la tarjeta enseña «Fichaje registrado. Pendiente de validar» hasta que contesta el servidor (alrededor de 1 s en
+    el entorno de grabación). Con una tarjeta retirada, ese mensaje precede al rechazo. El PIN ya enseña «Comprobando…» por ese
+    motivo (`scanOutcome.ts:10-16`): valorar lo mismo para la tarjeta cuando hay red, sin bloquear nunca (regla dura 19).
 - **Licencia de la demo:** reemitirla con solo `--features=all`.
 - Ver un correo real del producto en un cliente de correo.
 - **Engram:** falta `"permissions": {"allow": ["mcp__engram"]}` en `~/.claude/settings.json` (comprobado el 23-11: no está).
