@@ -258,7 +258,22 @@ jobs:
         run: |
           set -euo pipefail
           cd paquete
-          sudo ./install.sh --check-only
+          # A veces el runner trae ya algo escuchando en el 443 (PR #300 y #302, 01 y 02-01-2027)
+          # y este paso cae sin que el registro diga que es. Se mira antes y despues, por si el
+          # proceso dura poco.
+          quien_escucha() {
+            local escuchan pids
+            escuchan="$(sudo ss -ltnp "( sport = :80 or sport = :443 )" || true)"
+            pids="$(grep -oP "pid=\K[0-9]+" <<<"${escuchan}" | sort -u | paste -sd, || true)"
+            printf "== Quien escucha en el 80 y el 443, %s\n%s\n" "$1" "${escuchan}"
+            [ -z "${pids}" ] || ps -o pid,ppid,user,etime,args -p "${pids}" || true
+          }
+          quien_escucha "antes de comprobar"
+          sudo ./install.sh --check-only || {
+            codigo=$?
+            quien_escucha "tras el fallo"
+            exit "${codigo}"
+          }
           test -z "$(docker ps -aq --filter label=com.docker.compose.project=kronoqr)"
           grep -q '^APP_KEY=$' .env
 
