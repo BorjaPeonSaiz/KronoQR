@@ -103,6 +103,8 @@ lo obliga) y la incidencia del fichaje anterior al alta.
 - **Intermitentes y abiertos:** `AppShellView.spec.ts` y `roleCatalog.spec.ts` del panel (1 de 6 con la máquina cargada);
   `AdministratorStep.spec.ts` en local (importación dinámica del QR); escenario J de ⑧ (traza en `salida-j.trace`); volumen del
   informe por periodo bajo xdebug; V23-1-QA-2 y V23-2-KI-2.
+- **Puerto 443 ocupado en el runner de ⑧:** el escenario A falla a veces (#300 y #302) porque ya hay algo escuchando, y no es
+  nuestro. El paso imprime quién lo ocupa: leerlo la próxima vez que falle y corregir la causa.
 - **Prueba del PIN de ⑧b:** incidencia sin abrir (la herramienta deniega crearlas; detalle en `0b0f161d`). Tampoco se abrieron
   las del 502 de `release.yml` ni la de la fórmula del simulacro (corregida en #243).
 - **`TagScanner`:** un `tag:` comentado en Playwright y `foo()->group()` dentro de una prueba aún cuentan como cobertura.
