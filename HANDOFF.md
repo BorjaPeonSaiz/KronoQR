@@ -8,8 +8,9 @@
 ## Estado y objetivo actual
 
 > **PROYECTO EN PAUSA desde el 08-12-2026 por orden del propietario.** No se empieza nada (ni verificación, ni ciclo nuevo,
-> ni PR de Dependabot) hasta nueva orden. Única excepción, pedida por el propietario el 01-01-2027: sanear el Docker local y los
-> arreglos #296, #297 y #298. `main` `376df923`. PR abiertas el 02-01-2027, todas de Dependabot: #149, #290, #295, #299 y #300.
+> ni PR de Dependabot) hasta nueva orden. Únicas excepciones, pedidas por el propietario el 01 y el 02-01-2027: sanear el
+> Docker local, los arreglos #296, #297, #298 y #303, y el vídeo de demostración. `main` `0cc668c6`. PR abiertas el 02-01-2027, todas de
+> Dependabot: #149, #290, #295, #299 y #300.
 
 - **Última versión: 2.3.1**, publicada el 05-11-2026 (`main` `0bf869a4`, etiqueta `v2.3.1`), sin migraciones y con la CI manual
   completa en verde. La 2.3.0 salió el 04-11-2026 (PR #233, `bf36c298`). Lo recortado va a la 2.4.0.
@@ -19,6 +20,8 @@
   - #296 (`c3f30129`): `init: true` en `scheduler`; acumulaba unos 77 procesos zombis por hora.
   - #298 (`376df923`): los bloqueos del planificador se vacían al arrancar; una tarea cortada al parar podía quedarse sin correr
     hasta 24 h.
+  - #303 (`0cc668c6`, solo CI): «⑧ Instalacion limpia» falla a veces con el puerto 443 ocupado en el runner, sin causa conocida.
+    El paso A imprime ya qué proceso es: leerlo la próxima vez.
 - **Objetivo al parar (orden del 05-11-2026):** llevar la 2.3.1 a la demo y cerrar la verificación final de la 2.3.0.
 - **Verificación final de la 2.3.0:** pasos 1 a 4 de 14. Registros en
   `docs/verificacion/2.3.0-verificacion-final-tanda-{1,2,3}.md` (la 3 solo tiene la cabecera); método en
@@ -29,7 +32,8 @@
   y el vídeo del TFM no van nunca en el repositorio.
 - **Material comercial fuera del repositorio** (23-11-2026): es público, y la guía comercial y las publicaciones son privadas.
 - **Vídeo de demostración, hecho** (02-01-2027): demo completa de unos 6 minutos y tres verticales para redes. Solo en local
-  (`../KronoQR-video`, rama `feat/demo-video`, sin commit ni push). Los fallos vistos al grabar, en `docs/pendientes.md`.
+  (`../KronoQR-video/tools/demo`, excluido en `.git/info/exclude`; sin más copia). Los fallos vistos al grabar, en
+  `docs/pendientes.md` (#302).
 - **Local:** las tres SPA en `https://localhost/{admin,portal,kiosk}/`. La base no tiene licencia, así que la presencia en tiempo
   real con licencia no se ha probado en local. Tras el #298, `make build` antes de
   `make up`. `.env` con `BACKUP_DB_USERNAME=fichaje_backup` (rol de `03-backup-role.sh`).
@@ -62,8 +66,8 @@ Pregunta del propietario: qué falta para acabar el proyecto sin probar la table
      8 restos de septiembre «por comprobar».
    - d) Publicar la 2.4.0 como versión de cierre.
 2. **Decisiones del propietario:** `docs/pendientes.md` → «Decidir» (auditor y detalle de jornada con ADR, rol de
-   `--acknowledge`, portal con incidencias/ausencias, credenciales para el responsable, códigos de recuperación del 2FA,
-   RF-ID-08), `make fresh` de la BD de desarrollo y licencia de la demo.
+   `--acknowledge`, turnos que empiezan a medianoche, portal con incidencias/ausencias, credenciales para el responsable,
+   códigos de recuperación del 2FA, RF-ID-08), `make fresh` de la BD de desarrollo y licencia de la demo.
 3. **Terceros (no se cierra con código):** validación jurídica (asesoría y DPO), instalación limpia por una persona ajena,
    k6 en VPS de referencia y revisión externa RS-11.
 

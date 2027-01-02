@@ -163,6 +163,15 @@ lo obliga) y la incidencia del fichaje anterior al alta.
   - Con conexión, la tarjeta enseña «Fichaje registrado. Pendiente de validar» hasta que contesta el servidor (alrededor de 1 s en
     el entorno de grabación). Con una tarjeta retirada, ese mensaje precede al rechazo. El PIN ya enseña «Comprobando…» por ese
     motivo (`scanOutcome.ts:10-16`): valorar lo mismo para la tarjeta cuando hay red, sin bloquear nunca (regla dura 19).
+- **Decidir: turnos que empiezan a medianoche** (planteado el 02-01-2027; hoy el código cumple RN-05 y ADR-006). Quien entra de
+  0:00 a 8:00 y ficha a las 23:45 queda con el turno entero en el día anterior. Si esa persona ficha unos días antes y otros
+  después de medianoche, un día suma dos turnos (incidencia falsa de RN-11 por pasar de 9 h) y otro sale sin actividad; a fin de
+  mes, el turno cuenta en el mes que acaba. El total de horas es correcto. Corregir la entrada a las 0:00 falsearía el registro.
+  Opciones:
+  - Margen configurable antes de medianoche, desactivado de serie: un fichaje desde, por ejemplo, las 23:30 cuenta para el día
+    siguiente y conserva su hora real. Es la recomendada. Contra: también movería un turno que empiece de verdad a las 23:30.
+    Exige un ADR que cambie el ADR-006 y la validación de la asesoría laboral.
+  - Cuadrantes de turnos (Fase 4): la solución completa y mucho más cara.
 - **Licencia de la demo:** reemitirla con solo `--features=all`.
 - Ver un correo real del producto en un cliente de correo.
 - **Engram:** falta `"permissions": {"allow": ["mcp__engram"]}` en `~/.claude/settings.json` (comprobado el 23-11: no está).
