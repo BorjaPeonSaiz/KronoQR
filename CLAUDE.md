@@ -108,7 +108,7 @@ Este proyecto se trabaja en muchas sesiones a lo largo de días o semanas. `HAND
 - **Al empezar una sesión nueva**, lee primero este archivo y `HANDOFF.md`. Con los dos basta para saber el estado y el objetivo actual: no hace falta recuperar la conversación anterior con `/resume` salvo que necesites un razonamiento concreto que `HANDOFF.md` no recogiera.
 - No recorras el repositorio por costumbre. Antes de tocar código, identifica los ficheros exactos que afecta la tarea de `HANDOFF.md` → «Objetivo actual» / «Siguiente acción».
 - Consulta `docs/` y `plan implementacion/` solo cuando la tarea concreta lo requiera, no de forma preventiva.
-- Si aparece trabajo fuera del objetivo actual, anótalo en `HANDOFF.md` → «Pendiente» en vez de empezarlo sobre la marcha.
+- Si aparece trabajo fuera del objetivo actual, anótalo en `docs/pendientes.md` en vez de empezarlo sobre la marcha.
 - **Actualiza `HANDOFF.md` al terminar una tarea significativa** (no en cada mensaje): estado, completado, pendiente, archivos tocados, siguiente acción. Sé conciso — sin pegar código ni volcados de log, sin historial de la conversación.
 - **Cuando el usuario indique que va a terminar la sesión:** revisa el trabajo hecho, deja `HANDOFF.md` completo y actualizado, y responde con un resumen breve (qué se hizo, qué queda, ficheros tocados, problemas conocidos, siguiente acción) — nada de código ni detalle temporal en la respuesta.
 - Usa `/compact` para reducir el contexto dentro de la sesión actual cuando se alargue. Usa `/clear` para empezar limpio una vez `HANDOFF.md` está al día. Evita `/resume`: si `HANDOFF.md` está bien escrito, no hace falta.
